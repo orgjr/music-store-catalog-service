@@ -1,8 +1,20 @@
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent.parent.parent
+from django.utils import timezone
 
 SECRET_KEY = "django-insecure-p_2s4oca=-(#=afqxwydum^#7lqxcvq65-6l=3_q@mum^yf@#i"
+
+LANGUAGE_CODE = "en-us"
+
+USE_I18N = True
+
+USE_TZ = True
+
+TIME_ZONE = "America/Sao_Paulo"
+
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
+
+TIMESTAMP = timezone.now()
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -71,14 +83,6 @@ AUTH_PASSWORD_VALIDATORS = [
         "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
     },
 ]
-
-LANGUAGE_CODE = "en-us"
-
-TIME_ZONE = "UTC"
-
-USE_I18N = True
-
-USE_TZ = True
 
 STATIC_URL = "static/"
 
