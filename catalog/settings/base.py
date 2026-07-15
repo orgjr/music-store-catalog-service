@@ -99,8 +99,35 @@ REST_FRAMEWORK = {
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "Music Store Catalog API",
-    "DESCRIPTION": "API for managing music store products, categories, and comments",
-    "VERSION": "1.0.0",
+    "DESCRIPTION": "Provides catalog resources for the Music Store platform, including products, categories, and comments",
+    "VERSION": "0.9.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "SCHEMA_PATH_PREFIX": "/api/",
+    "SWAGGER_UI_DIST": "SIDECAR",
+    "SWAGGER_UI_FAVICON_HREF": "SIDECAR",
+    "REDOC_DIST": "SIDECAR",
+    "TAGS": [
+        {
+            "name": "App",
+            "description": "Index and Health check monitoring endpoints.",
+        },
+        {
+            "name": "Categories",
+            "description": "Category management — creation, retrieval, partial update, update and delete.",
+        },
+        {
+            "name": "Comments",
+            "description": "Comment management — creation, retrieval, partial update, update and delete.",
+        },
+        {
+            "name": "Products",
+            "description": "Product management — creation, retrieval, partial update, update and delete.",
+        },
+    ],
+    "CONTACT": {
+        "name": "Osmar Garcia",
+        "email": "osmar.rgj@gmail.com",
+        "url": "https://github.com/orgjr",
+    },
+    "LICENSE": {"name": "MIT"},
 }
