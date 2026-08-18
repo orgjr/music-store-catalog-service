@@ -14,7 +14,7 @@ TIME_ZONE = "America/Sao_Paulo"
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
-TIMESTAMP = timezone.now()
+TIMESTAMP = timezone.localtime()
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -103,6 +103,7 @@ SPECTACULAR_SETTINGS = {
     "VERSION": "0.9.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "SCHEMA_PATH_PREFIX": "/api/",
+    "COMPONENT_SPLIT_REQUEST": True,
     "SWAGGER_UI_DIST": "SIDECAR",
     "SWAGGER_UI_FAVICON_HREF": "SIDECAR",
     "REDOC_DIST": "SIDECAR",

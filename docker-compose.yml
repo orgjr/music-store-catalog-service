@@ -1,5 +1,7 @@
 services:
   web:
+    image: music-store-catalog:dev
+    container_name: music-store-catalog-service
     build: .
     ports:
       - "8000:8000"
@@ -7,7 +9,7 @@ services:
       - .env
     volumes:
       - sqlite_data:/app
-    command: gunicorn catalog.wsgi:application --bind 0.0.0.0:8000
+      - .:/app:Z
 
 volumes:
   sqlite_data:

@@ -4,7 +4,7 @@ from rest_framework import serializers
 class HealthResponseSerializer(serializers.Serializer):
     status = serializers.DecimalField(decimal_places=0, max_digits=3, default=200)
     timestamp = serializers.DateTimeField()
-    uptime = serializers.BigIntegerField()
+    uptime_seconds = serializers.CharField()
 
 
 class IndexResponseSerializer(serializers.Serializer):

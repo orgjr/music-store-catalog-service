@@ -19,7 +19,7 @@ class SmokeTest(APITestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(int(response.data["status"]), 200)
         self.assertIn("timestamp", response.data)
-        self.assertIn("uptime", response.data)
+        self.assertIn("uptime_seconds", response.data)
 
     def test_environment_is_testing(self):
         response = self.client.get("/api/v1/")
@@ -62,7 +62,7 @@ class FullFlowTest(APITestCase):
             format="json",
         )
         self.assertEqual(prod_resp.status_code, 201)
-        prod_id = prod_resp.data["id"]
+        prod_id = prod_resp.data["uuid"]
 
         comm_resp = self.client.post(
             "/api/v1/comment/",

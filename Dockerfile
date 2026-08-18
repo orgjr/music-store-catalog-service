@@ -12,4 +12,6 @@ COPY . .
 
 EXPOSE 8000
 
-CMD ["gunicorn", "catalog.wsgi:application", "--bind", "0.0.0.0:8000"]
+RUN chmod +x /app/entrypoint.sh
+
+CMD ["sh", "/app/entrypoint.sh"]

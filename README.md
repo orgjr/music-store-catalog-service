@@ -41,7 +41,7 @@ docker compose up
 | GET                        | `/api/v1/docs/`          | Swagger UI                                           |
 | GET                        | `/api/v1/redoc/`         | Redoc                                                |
 | GET / POST                 | `/api/v1/product/`       | List / Create products                               |
-| GET / PUT / PATCH / DELETE | `/api/v1/product/{id}/`  | Retrieve / Update / Partial update / Delete product  |
+| GET / PUT / PATCH / DELETE | `/api/v1/product/{slug}/` | Retrieve / Update / Partial update / Delete product  |
 | GET / POST                 | `/api/v1/category/`      | List / Create categories                             |
 | GET / PUT / PATCH / DELETE | `/api/v1/category/{id}/` | Retrieve / Update / Partial update / Delete category |
 | GET / POST                 | `/api/v1/comment/`       | List / Create comments                               |
@@ -66,18 +66,19 @@ Ordered by `name`.
 
 | Field         | Type            | Constraints       |
 | ------------- | --------------- | ----------------- |
-| `id`          | BigInteger      | PK, auto          |
-| `category`    | FK → Category   | CASCADE, required |
+| `uuid`        | UUID            | PK, auto          |
+| `category`    | FK → Category   | SET_NULL, optional |
 | `name`        | Char(200)       | required          |
 | `slug`        | SlugField(200)  | unique, required  |
 | `description` | Text            | optional          |
 | `price`       | Decimal(10,2)   | required          |
 | `stock`       | PositiveInteger | default `0`       |
 | `is_active`   | Boolean         | default `True`    |
+| `image_url`   | URLField(250)   | optional          |
 | `created_at`  | DateTime        | auto              |
 | `updated_at`  | DateTime        | auto              |
 
-Ordered by `name`.
+Ordered by `name`. Products are addressed by `slug` in detail endpoints.
 
 ### Comment
 
@@ -125,7 +126,7 @@ python manage.py spectacular --validate
 | --------------------------------- | --------------------------------- |
 | `catalog/settings/base.py`        | Shared configuration              |
 | `catalog/settings/development.py` | Local dev (`DEBUG=True`)          |
-| `catalog/settings/testing.py`     | pytest (in-memory DB, MD5 hasher) |
+| `catalog/settings/testing.py`     | pytest and `manage.py test` (in-memory DB, MD5 hasher) |
 | `catalog/settings/production.py`  | Production (`DEBUG=False`)        |
 
 Set via `DJANGO_SETTINGS_MODULE` env var or `--settings` flag.
@@ -142,8 +143,11 @@ Set via `DJANGO_SETTINGS_MODULE` env var or `--settings` flag.
 ### Running
 
 ```bash
-# All tests
+# All tests (pytest)
 pytest
+
+# All tests (Django test runner, uses catalog.settings.testing automatically)
+python manage.py test
 
 # Per app
 pytest product/
